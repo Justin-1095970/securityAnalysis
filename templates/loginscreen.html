@@ -6,6 +6,7 @@
 </head>
 <body>
     <h3>Enter your login information:</h3>
+    <form action="/" method="post">
     <p>
         <label for="username">Username:</label>
         <input type="text" id="username" name="username">
@@ -15,7 +16,12 @@
         <label for="password">Password:</label>
         <input type="password" id="password" name="password">
     </p>
+        {% if error %}
+    <p style="color: red;">{{ error }}</p>
+        {% endif %}
     <br>
     <input type="submit">
+    </form>
+
 </body>
 </html>

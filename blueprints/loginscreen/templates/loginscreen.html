@@ -6,7 +6,7 @@
 </head>
 <body>
     <h3>Enter your login information:</h3>
-    <form action="/" method="post">
+    <form action="{{ url_for('login_screen.login_page') }}" method="post">
     <p>
         <label for="username">Username:</label>
         <input type="text" id="username" name="username">

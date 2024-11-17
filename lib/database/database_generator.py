@@ -25,7 +25,7 @@ class WP2DatabaseGenerator:
             login TEXT NOT NULL,
             password TEXT NOT NULL,
             display_name TEXT NOT NULL,
-            is_admin INTEGER NOT NULL DEFAULT 1);
+            is_admin INTEGER NOT NULL DEFAULT 0);
         """
         self.__execute_transaction_statement(create_statement)
         print("✅ Users table created")

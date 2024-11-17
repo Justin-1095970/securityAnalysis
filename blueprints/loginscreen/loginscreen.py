@@ -23,6 +23,6 @@ def login_page():
             error = 'Invalid username or password. Please check your credentials and try again.'
         else:
             session['user'] = result[0] #Save the user ID as the current session.
-            return redirect(url_for('home_page'))
+            return redirect(url_for('home_screen.home_page'))
 
     return render_template('loginscreen.html', error=error)

@@ -1,21 +1,16 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session
 from blueprints.loginscreen.loginscreen import login_screen_bp
+from blueprints.dashboard.home import home_screen_bp
 
 app = Flask(__name__)
 app.secret_key = 'secretzzzz'
 app.register_blueprint(login_screen_bp, url_prefix='/login')
+app.register_blueprint(home_screen_bp, url_prefix='/home')
 @app.route('/') #First page you land on. I want this to redirect to the start of the login blueprint, unless there is an active session saved. (sessions will be implemented later)
 def index():
     return redirect(url_for('login_screen.login_page'))
 
-
-
-@app.route('/home')
-def home_page():
-    if 'user' not in session:
-        return redirect(url_for('login_screen.login_page'))
-    return render_template('homepage.html')
 
 
 

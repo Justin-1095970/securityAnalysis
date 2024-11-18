@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %} Prompts {% endblock %}
+
+{% block content %}
+ <!-- Inhoud van de pagina... -->
+<div class="title">Prompts</div>
+<br>
+<table>
+    <thead>
+        <tr>
+            <th>Prompt</th>
+            <th>Toepassingen</th>
+            <th>Accuraatheid</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for prompt in prompts %}
+        <tr>
+            <td>{{ prompt[] }}</td>
+            <td>{{ prompt[] }}</td>
+            <td>{{ prompt[] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,10 @@
+/* Algemeen */
+body {
+    font-family: 'Nunito', sans-serif; /* Standaardlettertype */
+    background-color: #F2F6FF; /* Lichtblauwe achtergrondkleur */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}

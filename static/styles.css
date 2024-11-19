@@ -60,3 +60,7 @@ input[type="password"] {
     cursor: pointer;
     width: 100%;
 }
+/* Hover voor de knop */
+.main-button:hover {
+    background-color: #004DF5; /* Lichter blauw bij hover */
+}

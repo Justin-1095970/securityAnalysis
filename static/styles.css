@@ -1,10 +1,20 @@
 /* Algemeen */
 body {
     font-family: 'Nunito', sans-serif; /* Standaardlettertype */
-    background-color: #F2F6FF; /* Lichtblauwe achtergrondkleur */
+    background-color: #F2F6FF; /* Lichtblauwe achtergrond */
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
+}
+/* Container voor login-scherm */
+.login-container {
+    background-color: #FFFFFF; /* Witte achtergrond */
+    border: 2px solid #041F74; /* Donkerblauwe rand */
+    border-radius: 10px; /* Afronden hoeken */
+    padding: 20px;
+    width: 350px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /*  schaduw */
+    text-align: center;
 }

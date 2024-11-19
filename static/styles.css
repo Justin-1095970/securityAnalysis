@@ -42,3 +42,10 @@ input[type="password"] {
     box-sizing: border-box;
     font-size: 16px;
 }
+/* Error-bericht */
+.error {
+    color: #FF7972; /* Rode kleur voor foutmeldingen */
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: left;
+}

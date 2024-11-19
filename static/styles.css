@@ -49,3 +49,14 @@ input[type="password"] {
     font-size: 14px;
     text-align: left;
 }
+/* Knoppen */
+.main-button {
+    background-color: #041F74; /* Donkerblauwe knop */
+    color: #FFFFFF; /* Witte tekst */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}

@@ -5,14 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/blueprints/homepage/templates/homepage.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/blueprints/promptmanager/promptmanager.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/blueprints/promptmanager/templates/promptmanager.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/prompt.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/blueprints/dashboard/home.py" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/homepage/home.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/blueprints/dashboard/templates/homepage.html" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,7 +103,7 @@
       <workItem from="1731422285270" duration="774000" />
       <workItem from="1731486833625" duration="29716000" />
       <workItem from="1731846679898" duration="1439000" />
-      <workItem from="1731876183615" duration="6485000" />
+      <workItem from="1731876183615" duration="7347000" />
     </task>
     <servers />
   </component>

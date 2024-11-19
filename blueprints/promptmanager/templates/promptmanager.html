@@ -11,14 +11,16 @@
             <th>Prompt</th>
             <th>Toepassingen</th>
             <th>Accuraatheid</th>
+            <th>Datum Gemaakt</th>
         </tr>
     </thead>
     <tbody>
-        {% for prompt in prompts %}
+        {% for prompt in all_prompts %}
         <tr>
-            <td>{{ prompt[] }}</td>
-            <td>{{ prompt[] }}</td>
-            <td>{{ prompt[] }}</td>
+            <td>{{ prompt['prompt'] }}</td>
+            <td>{{ prompt['questions_count'] }}</td>
+            <td>{{ prompt['questions_correct'] }}</td> <!--Change this to a percentage instead!-->
+            <td>{{ prompt['date_created'] }}</td>
         </tr>
         {% endfor %}
     </tbody>

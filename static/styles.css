@@ -18,3 +18,9 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /*  schaduw */
     text-align: center;
 }
+/* Koptekst */
+h1 {
+    color: #041F74; /* Donkerblauw */
+    font-size: 24px;
+    margin-bottom: 20px;
+}

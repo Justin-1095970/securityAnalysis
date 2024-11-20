@@ -6,11 +6,11 @@ and an option to submit from there. -->
         <button id="promptmodal_bttn">Prompt Toevoegen</button>
     </p>
     <dialog id="promptmodal">
-        <form>
+        <form method="POST" action="{{url_for('prompt_screen.add_prompt')}}">
             <p><label for="prompt" id="promptlabel">Prompt</label></p>
             <p><textarea name="prompt" id="prompt" rows="4" cols="50">Nieuwe prompt...</textarea></p>
-            <p><input type="submit"></p>
-            <button id="closemodal_bttn">Sluiten</button>
+            <p><button type="submit">Prompt Toevoegen</button></p>
+            <button id="closemodal_bttn" type="button">Sluiten</button>
         </form>
     </dialog>
     <script>

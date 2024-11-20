@@ -12,7 +12,25 @@ class Prompt:
 
     def show_prompt(self, id):
         prompt = self.cursor.execute('SELECT * FROM prompts WHERE id = ?', (id,)).fetchone()
-        return prompt
+        return prompt[0]
 
-    def debug_manual_insert(self, data):
-        self.cursor.execute('INSERT INTO prompts (user_id, prompt) VALUES (?, ?)', data)
+    def add_prompt(self, userid, prompt, questions=0, accuracy=0):
+        try:
+            self.cursor.execute('INSERT INTO prompts (user_id, prompt, questions_count, questions_correct) VALUES (?,?,?,?)', (userid, prompt, questions, accuracy))
+            self.con.commit()
+            return True
+        except sqlite3.Error as e:
+            print(f"An Error has occurred: {e}")
+            return False
+
+    def remove_prompt(self, id):
+        try:
+            self.cursor.execute('DELETE FROM prompts WHERE id = ?', (id,))
+            self.con.commit()
+            print(f"Succesfully deleted prompt with the ID of {id}")
+            return True
+        except sqlite3.Error as e:
+            print(f"Couldn't delete prompt. An Error has occurred: {e}")
+            return False
+
+

@@ -5,13 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/static/promptmodal.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/promptmodal.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/blueprints/promptmanager/templates/showdetails_modal.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/user.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/blueprints/loginscreen/loginscreen.py" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/loginscreen/loginscreen.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/blueprints/promptmanager/promptmanager.py" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/promptmanager/promptmanager.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/blueprints/promptmanager/templates/addprompt_modal.html" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/promptmanager/templates/addprompt_modal.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/blueprints/promptmanager/templates/promptmanager.html" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/promptmanager/templates/promptmanager.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/databases/database.db" beforeDir="false" afterPath="$PROJECT_DIR$/databases/database.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/prompt.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/prompt.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,10 +22,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Python Script" />
-        <option value="HTML File" />
         <option value="JavaScript File" />
         <option value="CSS File" />
+        <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -40,6 +41,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -74,7 +80,7 @@
     "Python.loginscreen.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "prompt-manager",
     "last_opened_file_path": "C:/Users/Trash/PycharmProjects/wp2-2024-mvc-syntaxterror/databases/database.db",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
@@ -137,6 +143,6 @@
     <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$home.coverage" NAME="home Coverage Results" MODIFIED="1731854024545" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/blueprints/homepage" />
     <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$database_generator.coverage" NAME="database_generator Coverage Results" MODIFIED="1732008088855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/lib/database" />
     <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$loginscreen.coverage" NAME="loginscreen Coverage Results" MODIFIED="1732011018754" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/blueprints/loginscreen" />
-    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$app.coverage" NAME="app Coverage Results" MODIFIED="1732095982309" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$app.coverage" NAME="app Coverage Results" MODIFIED="1732107456159" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

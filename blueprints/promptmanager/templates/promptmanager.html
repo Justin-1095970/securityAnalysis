@@ -9,6 +9,7 @@
     <thead>
         <tr>
             <th>Prompt</th>
+            <th>Redacteur</th>
             <th>Toepassingen</th>
             <th>Accuraatheid</th>
             <th>Datum Gemaakt</th>
@@ -17,10 +18,12 @@
     <tbody>
         {% for prompt in all_prompts %}
         <tr>
-            <td>{{ prompt['prompt'] }}</td>
+            <td><a class="showDetailsModalButton">{{ prompt['prompt'] }}</a></td>
+            <td>{{ prompt['user_id']}}</td>
             <td>{{ prompt['questions_count'] }}</td>
             <td>{{ prompt['questions_correct'] }}</td> <!--Change this to a percentage instead!-->
             <td>{{ prompt['date_created'] }}</td>
+            <td><button type="button" class="showDetailsModalButton">Details</button></td>
         </tr>
         {% endfor %}
     </tbody>

@@ -1,0 +1,34 @@
+<!-- I am a short segment of HTML file to be imported where needed. I create a modal window that
+shows the details of the given prompt. It's called by using listening to the class "openDetailsModalButton"-->
+  <dialog id="detailsmodal">
+      <label for="promptfull">Prompt:</label><br>
+      <textarea readonly id="promptfull">{{ prompt['prompt'] }}</textarea><br>
+
+      <label for="promptuser">Redacteur:</label><br>
+      <textarea readonly id="promptuser">{{ prompt['user_id'] }}</textarea><br>
+
+      <label for="promptquestions">Aantal vragen beantwoord met deze prompt:</label><br>
+      <textarea readonly id="promptquestions">{{ prompt['questions_answered'] }}</textarea><br>
+
+      <label for="promptaccuracy">Prompt:</label><br>
+      <textarea readonly id="promptaccuracy">{{ prompt['questions_correct'] }}</textarea><br> <!-- Dit moet later een percentage zijn! -->
+
+      <label for="promptdate">Datum aangemaakt:</label><br>
+      <textarea readonly id="promptdate">{{ prompt['date_created'] }}</textarea><br>
+
+    <button type="button" id="closeDetailsModalButton">Sluiten</button>
+  </dialog>
+  <script>
+      const showDetailsModalButton = document.getElementsByClassName("openDetailsModalButton");
+      const closeDetailsModalButton = document.getElementById("closeDetailsModalButton");
+      const detailsmodal = document.getElementById("detailsmodal")
+
+
+      showDetailsModalButton.addEventListener("click", () => {
+          detailsmodal.showModal()
+          })
+
+      closeDetailsModalButton.addEventListener('click', () => {
+          detailsmodal.close()
+      })
+  </script>

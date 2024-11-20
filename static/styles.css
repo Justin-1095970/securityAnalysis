@@ -1,0 +1,46 @@
+/* General Reset */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif; /* Default fallback font */
+}
+
+/* Header Styling */
+header {
+  background-color: #4CAF50; /* Green background */
+  color: white; /* White text color */
+  padding: 10px 0; /* Padding for spacing */
+}
+
+header nav {
+  display: flex; /* Align items in a row */
+  justify-content: center; /* Center links */
+  gap: 20px; /* Space between links */
+}
+
+header nav a {
+  text-decoration: none; /* Remove underline */
+  color: white; /* Link color */
+  font-weight: bold; /* Bold text */
+  font-size: 18px; /* Font size */
+  transition: color 0.3s; /* Smooth hover effect */
+}
+
+header nav a:hover {
+  color: #FFD700; /* Gold color on hover */
+}
+
+/* Footer Styling */
+footer {
+  background-color: #333; /* Dark background */
+  color: white; /* White text color */
+  text-align: center; /* Centered text */
+  padding: 15px 0; /* Padding for spacing */
+  font-size: 14px; /* Font size */
+}
+
+/* Add a custom font if needed */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+  font-family: 'Roboto', sans-serif; /* Apply custom font */
+}

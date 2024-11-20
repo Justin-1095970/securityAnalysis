@@ -1,6 +1,23 @@
+/* Style for the site header */
+.header {
+    background-color: #333; /* Black background */
+    padding: 10px 0; /* Adjust padding for the black box */
+    text-align: center;
+}
 
-header {
-  background-color: #4CAF50; /* Green background */
-  color: darkblue; /* White text color */
-  padding: 10px 0; /* Padding for spacing */
+/* Style for navigation links in the header */
+.header nav {
+    display: inline-block; /* Center the nav bar inside the header */
+}
+
+.header nav a {
+    color: white; /* White text for links */
+    text-decoration: none; /* Remove underline from links */
+    font-size: 18px; /* Adjust font size */
+    margin: 0 15px; /* Add spacing between links */
+    padding: 10px; /* Add padding around the links */
+}
+
+.header nav a:hover {
+    text-decoration: underline; /* Underline when hovering */
 }

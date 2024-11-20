@@ -37,8 +37,8 @@ class WP2DatabaseGenerator:
             prompts_id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             prompt TEXT NOT NULL,
-            questions_count INTEGER NOT NULL,
-            questions_correct INTEGER NOT NULL,
+            questions_count INTEGER NOT NULL DEFAULT 0,
+            questions_correct INTEGER NOT NULL DEFAULT 0,
             date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(user_id)            
             );

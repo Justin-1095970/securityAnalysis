@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %} Prompts {% endblock %}
+
+{% block content %}
+ <!-- Inhoud van de pagina... -->
+<div class="title">Prompts</div>
+<br>
+<table>
+    <thead>
+        <tr>
+            <th>Prompt</th>
+            <th>Toepassingen</th>
+            <th>Accuraatheid</th>
+            <th>Datum Gemaakt</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for prompt in all_prompts %}
+        <tr>
+            <td>{{ prompt['prompt'] }}</td>
+            <td>{{ prompt['questions_count'] }}</td>
+            <td>{{ prompt['questions_correct'] }}</td> <!--Change this to a percentage instead!-->
+            <td>{{ prompt['date_created'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% include "addprompt_modal.html" %}
+{% endblock %}

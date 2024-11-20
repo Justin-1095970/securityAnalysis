@@ -1,46 +1,66 @@
-/* General Reset */
+/* Algemeen */
 body {
-  margin: 0;
-  font-family: Arial, sans-serif; /* Default fallback font */
+    font-family: 'Nunito', sans-serif; /* Standaardlettertype */
+    background-color: #F2F6FF; /* Lichtblauwe achtergrond */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
 }
-
-/* Header Styling */
-header {
-  background-color: #4CAF50; /* Green background */
-  color: white; /* White text color */
-  padding: 10px 0; /* Padding for spacing */
+/* Container voor login-scherm */
+.login-container {
+    background-color: #FFFFFF; /* Witte achtergrond */
+    border: 2px solid #041F74; /* Donkerblauwe rand */
+    border-radius: 10px; /* Afronden hoeken */
+    padding: 20px;
+    width: 350px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /*  schaduw */
+    text-align: center;
 }
-
-header nav {
-  display: flex; /* Align items in a row */
-  justify-content: center; /* Center links */
-  gap: 20px; /* Space between links */
+/* Koptekst */
+h1 {
+    color: #041F74; /* Donkerblauw */
+    font-size: 24px;
+    margin-bottom: 20px;
 }
-
-header nav a {
-  text-decoration: none; /* Remove underline */
-  color: white; /* Link color */
-  font-weight: bold; /* Bold text */
-  font-size: 18px; /* Font size */
-  transition: color 0.3s; /* Smooth hover effect */
+/* Labels - invoervelden */
+label {
+    display: block;
+    color: #041F74;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: left;
 }
-
-header nav a:hover {
-  color: #FFD700; /* Gold color on hover */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #041F74;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
 }
-
-/* Footer Styling */
-footer {
-  background-color: #333; /* Dark background */
-  color: white; /* White text color */
-  text-align: center; /* Centered text */
-  padding: 15px 0; /* Padding for spacing */
-  font-size: 14px; /* Font size */
+/* Error-bericht */
+.error {
+    color: #FF7972; /* Rode kleur voor foutmeldingen */
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: left;
 }
-
-/* Add a custom font if needed */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-
-body {
-  font-family: 'Roboto', sans-serif; /* Apply custom font */
+/* Knoppen */
+.main-button {
+    background-color: #041F74; /* Donkerblauwe knop */
+    color: #FFFFFF; /* Witte tekst */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}
+/* Hover voor de knop */
+.main-button:hover {
+    background-color: #004DF5; /* Lichter blauw bij hover */
 }

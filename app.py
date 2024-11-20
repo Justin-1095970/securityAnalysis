@@ -11,10 +11,12 @@ app.register_blueprint(home_screen_bp, url_prefix='/home')
 app.register_blueprint(prompt_screen_bp, url_prefix='/prompts')
 @app.route('/') #First page you land on. I want this to redirect to the start of the login blueprint, unless there is an active session saved. (sessions will be implemented later)
 def index():
-    if 'user' not in session:
-        return redirect(url_for('login_screen.login_page'))
-    else:
+    if 'user' in session:
         return redirect(url_for('home_screen.home_page'))
+    else: return redirect(url_for('login_screen.login_page'))
+
+
+
 
 
 

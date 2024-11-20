@@ -22,7 +22,9 @@ def login_page():
         if result is None or password != result[1]:
             error = 'Invalid username or password. Please check your credentials and try again.'
         else:
+            session.permanent=True # Bepalen of je permanente of sessie cookies wil hebben
             session['user'] = result[0] #Save the user ID as the current session.
+            print("Session zou gezet moeten zijn")
             return redirect(url_for('home_screen.home_page'))
 
     return render_template('loginscreen.html', error=error)

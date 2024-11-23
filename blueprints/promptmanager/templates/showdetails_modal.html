@@ -2,33 +2,44 @@
 shows the details of the given prompt. It's called by using listening to the class "openDetailsModalButton"-->
   <dialog id="detailsmodal">
       <label for="promptfull">Prompt:</label><br>
-      <textarea readonly id="promptfull">{{ prompt['prompt'] }}</textarea><br>
+      <textarea readonly id="promptfull"></textarea><br>
 
       <label for="promptuser">Redacteur:</label><br>
-      <textarea readonly id="promptuser">{{ prompt['user_id'] }}</textarea><br>
+      <textarea readonly id="promptuser"></textarea><br>
 
       <label for="promptquestions">Aantal vragen beantwoord met deze prompt:</label><br>
-      <textarea readonly id="promptquestions">{{ prompt['questions_answered'] }}</textarea><br>
+      <textarea readonly id="promptquestions"></textarea><br>
 
       <label for="promptaccuracy">Prompt:</label><br>
-      <textarea readonly id="promptaccuracy">{{ prompt['questions_correct'] }}</textarea><br> <!-- Dit moet later een percentage zijn! -->
+      <textarea readonly id="promptaccuracy"></textarea><br> <!-- Dit moet later een percentage zijn! -->
 
       <label for="promptdate">Datum aangemaakt:</label><br>
-      <textarea readonly id="promptdate">{{ prompt['date_created'] }}</textarea><br>
+      <textarea readonly id="promptdate"></textarea><br>
 
     <button type="button" id="closeDetailsModalButton">Sluiten</button>
   </dialog>
   <script>
-      const showDetailsModalButton = document.getElementsByClassName("openDetailsModalButton");
-      const closeDetailsModalButton = document.getElementById("closeDetailsModalButton");
-      const detailsmodal = document.getElementById("detailsmodal")
+      document.addEventListener("DOMContentLoaded", function() {
+          const showDetailsModalButton = document.querySelectorAll(".openDetailsModalButton"); //Apparently this should be 'querySelectorAll instead of getelementbyid, as this returns an array. I was banging my head against the desk so I asked Khan Acadamy's Code Tutor GPT Model for help on this one...
+          const closeDetailsModalButton = document.getElementById("closeDetailsModalButton");
+          const detailsmodal = document.getElementById("detailsmodal")
 
+          showDetailsModalButton.forEach(button => {
+              button.addEventListener("click", () => {
 
-      showDetailsModalButton.addEventListener("click", () => {
-          detailsmodal.showModal()
-          })
+                  document.getElementById('promptfull').textContent = button.getAttribute("data-prompt");
+                  document.getElementById('promptuser').textContent = button.getAttribute("data-user-id");
+                  document.getElementById('promptquestions').textContent = button.getAttribute("data-questions-count");
+                  document.getElementById('promptaccuracy').textContent = button.getAttribute("data-questions-correct");
+                  document.getElementById('promptdate').textContent = button.getAttribute("data-date-created");
 
-      closeDetailsModalButton.addEventListener('click', () => {
-          detailsmodal.close()
-      })
+                  detailsmodal.showModal();
+              });
+          });
+
+              closeDetailsModalButton.addEventListener('click', () => {
+                  detailsmodal.close();
+              });
+          });
+
   </script>

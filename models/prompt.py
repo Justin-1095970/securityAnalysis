@@ -25,7 +25,7 @@ class Prompt:
 
     def remove_prompt(self, id):
         try:
-            self.cursor.execute('DELETE FROM prompts WHERE id = ?', (id,))
+            self.cursor.execute('DELETE FROM prompts WHERE prompts_id = ?', (id,))
             self.con.commit()
             print(f"Succesfully deleted prompt with the ID of {id}")
             return True

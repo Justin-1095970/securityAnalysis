@@ -2,24 +2,33 @@
 shows the details of the given prompt. It's called by using listening to the class "openDetailsModalButton"-->
   <dialog id="detailsmodal">
       <label for="promptfull">Prompt:</label><br>
-      <textarea readonly id="promptfull"></textarea><br>
+      <textarea readonly id="promptfull" rows="5" cols="50"></textarea><br>
 
-      <label for="promptuser">Redacteur:</label><br>
-      <textarea readonly id="promptuser"></textarea><br>
+      <label for="promptid">ID:</label><br>
+      <p id="promptid"></p>
+
+      <label for="promptuser">Redacteur:</label>
+      <p id="promptuser"></p>
 
       <label for="promptquestions">Aantal vragen beantwoord met deze prompt:</label><br>
-      <textarea readonly id="promptquestions"></textarea><br>
+      <p id="promptquestions"></p>
 
-      <label for="promptaccuracy">Prompt:</label><br>
-      <textarea readonly id="promptaccuracy"></textarea><br> <!-- Dit moet later een percentage zijn! -->
+      <label for="promptaccuracy">Accuraatheid:</label>
+      <p id="promptaccuracy"></p> <!-- This should be a percentage! -->
 
-      <label for="promptdate">Datum aangemaakt:</label><br>
-      <textarea readonly id="promptdate"></textarea><br>
+      <label for="promptdate">Datum aangemaakt:</label>
+      <p id="promptdate"></p>
 
-    <button type="button" id="closeDetailsModalButton">Sluiten</button>
+      <form action="./delete_prompt" method="POST">
+        <!-- Okay this is stupid but this is an invisible input that I will use to parse through the prompt id to the backend using a form, that I'll fill in with a tiny bit of JS. There has to be a better way to do this. -->
+        <input type="hidden" name="prompt_id" id="prompt_id" value="">
+        <button type="submit">Prompt Verwijderen</button>
+      </form>
+
+    <button type="button" id="closeDetailsModalButton">Venster Sluiten</button>
   </dialog>
   <script>
-      document.addEventListener("DOMContentLoaded", function() {
+      document.addEventListener("DOMContentLoaded", function() { //This is me throwing blind solutions at the wall and seeing what sticks, what even is "DOM Content Loaded"?
           const showDetailsModalButton = document.querySelectorAll(".openDetailsModalButton"); //Apparently this should be 'querySelectorAll instead of getelementbyid, as this returns an array. I was banging my head against the desk so I asked Khan Acadamy's Code Tutor GPT Model for help on this one...
           const closeDetailsModalButton = document.getElementById("closeDetailsModalButton");
           const detailsmodal = document.getElementById("detailsmodal")
@@ -28,10 +37,13 @@ shows the details of the given prompt. It's called by using listening to the cla
               button.addEventListener("click", () => {
 
                   document.getElementById('promptfull').textContent = button.getAttribute("data-prompt");
+                  document.getElementById('promptid').textContent = button.getAttribute("data-prompt-id");
                   document.getElementById('promptuser').textContent = button.getAttribute("data-user-id");
                   document.getElementById('promptquestions').textContent = button.getAttribute("data-questions-count");
                   document.getElementById('promptaccuracy').textContent = button.getAttribute("data-questions-correct");
                   document.getElementById('promptdate').textContent = button.getAttribute("data-date-created");
+
+                  document.getElementById('prompt_id').value = button.getAttribute("data-prompt-id");
 
                   detailsmodal.showModal();
               });

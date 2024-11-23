@@ -27,3 +27,18 @@ def add_prompt():
     promptModel.add_prompt(username, new_prompt)
     return redirect(url_for('prompt_screen.prompt_screen'))
 
+@prompt_screen_bp.route('/delete_prompt', methods=['GET', 'POST'])
+def delete_prompt():
+    if 'user' not in session:
+        return redirect(url_for('login_screen.login_page'))
+    prompt_id = request.form.get('prompt_id')
+
+    promptModel = Prompt()
+    if promptModel.remove_prompt(prompt_id):
+        return redirect(url_for('prompt_screen.prompt_screen'))
+    else:
+        return redirect(url_for('prompt_screen.prompt_screen')) #And give an error message
+
+
+
+

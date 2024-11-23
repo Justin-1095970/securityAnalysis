@@ -19,6 +19,7 @@
         {% for prompt in all_prompts %}
         <tr>
             <td><a class="openDetailsModalButton" data-prompt="{{ prompt['prompt'] }}"
+                   data-prompt-id="{{ prompt['prompts_id'] }}"
                    data-user-id="{{ prompt['user_id'] }}"
                    data-questions-count="{{ prompt['questions_count'] }}"
                    data-questions-correct="{{ prompt['questions_correct'] }}"
@@ -30,6 +31,7 @@
             <td>{{ prompt['date_created'] }}</td>
             <td><button type="button" class="openDetailsModalButton"
                    data-prompt="{{ prompt['prompt'] }}"
+                   data-prompt-id="{{ prompt['prompts_id'] }}"
                    data-user-id="{{ prompt['user_id'] }}"
                    data-questions-count="{{ prompt['questions_count'] }}"
                    data-questions-correct="{{ prompt['questions_correct'] }}"

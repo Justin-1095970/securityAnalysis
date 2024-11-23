@@ -2,7 +2,7 @@ from models.database import Database
 
 class Register():
     def __init__(self):
-        database = Database('.databases/database.db')
+        database = Database('./databases/database.db')
         self.cursor, self.con = database.connect_db()
 
     def create_user(self, display_name, login, password):

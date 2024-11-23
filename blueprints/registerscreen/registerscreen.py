@@ -10,7 +10,6 @@ def register_page():
         username = request.form['username']
         email = request.form['email']
         password = request.form['password']
-        confirm_password = request.form['confirm_password']
 
         register_task = Register()
         new_register = register_task.create_user(username, email, password)

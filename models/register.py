@@ -7,6 +7,6 @@ class Register():
 
     def create_user(self, display_name, login, password):
         self.cursor.execute(
-            "INSERT INTO users (display_name, login, password) VALUES (?, ?, ?)",
+            "INSERT INTO userspage (display_name, login, password) VALUES (?, ?, ?)",
             (display_name, login, password))
         self.con.commit()

@@ -4,7 +4,7 @@ from blueprints.loginscreen.loginscreen import login_screen_bp
 from blueprints.homepage.home import home_screen_bp
 from blueprints.promptmanager.promptmanager import prompt_screen_bp
 from blueprints.registerscreen.registerscreen import register_screen_bp
-from blueprints.users.users import users_screen_bp
+from blueprints.userspage.users import users_screen_bp
 
 app = Flask(__name__)
 app.secret_key = 'secretzzzz' #obviously NOT secure, just for dev purposes!

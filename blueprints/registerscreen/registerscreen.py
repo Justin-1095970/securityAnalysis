@@ -5,4 +5,19 @@ register_screen = Blueprint('register_screen', __name__, template_folder='templa
 
 @register_screen.route('/', methods=['GET', 'POST'])
 def register_page():
-    error = None
+    if request.method == "POST":
+        username = request.form['username']
+        email = request.form['email']
+        password = request.form['password']
+        confirm_password = request.form['confirm_password']
+
+        connection = sqlite3.connect('database.db')
+        cur = connection.cursor()
+        cur.execute("INSERT INTO users (username, email, password) VALUES (?, ?, ?) ")
+        result = cur.fetchone()
+        connection.close()
+
+
+    return render_template("registerscreen.html")
+
+

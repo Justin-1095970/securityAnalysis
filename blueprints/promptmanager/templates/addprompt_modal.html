@@ -1,30 +1,29 @@
 <!-- I am a short segment of HTML file to be imported where needed. I create a modal window that
 allows for the creation of a Prompt entry in the database. I contain a button, a dialogue containing a form,
 and an option to submit from there. -->
-<div>
-    <p>
-        <button id="promptmodal_bttn">Prompt Toevoegen</button>
-    </p>
-    <dialog id="promptmodal">
-        <form>
-            <p><label for="prompt" id="promptlabel">Prompt</label></p>
-            <p><textarea name="prompt" id="prompt" rows="4" cols="50">Nieuwe prompt...</textarea></p>
-            <p><input type="submit"></p>
-            <button id="closemodal_bttn">Sluiten</button>
-        </form>
-    </dialog>
-    <script>
-        const showModalButton = document.getElementById("promptmodal_bttn");
-        const closeModalButton = document.getElementById("closemodal_bttn");
-        const modal = document.getElementById("promptmodal")
+
+<p>
+    <button id="promptmodal_bttn">Prompt Toevoegen</button>
+</p>
+<dialog id="promptmodal">
+    <form method="POST" action="{{url_for('prompt_screen.add_prompt')}}">
+        <p><label for="prompt" id="promptlabel">Prompt</label></p>
+        <p><textarea name="prompt" id="prompt" rows="4" cols="50">Nieuwe prompt...</textarea></p>
+        <p><button type="submit">Prompt Toevoegen</button></p>
+        <button id="closemodal_bttn" type="button">Sluiten</button>
+    </form>
+</dialog>
+<script>
+    const showModalButton = document.getElementById("promptmodal_bttn");
+    const closeModalButton = document.getElementById("closemodal_bttn");
+    const modal = document.getElementById("promptmodal")
 
 
-        showModalButton.addEventListener("click", () => {
-            modal.showModal()
-            })
-
-        closeModalButton.addEventListener('click', () => {
-            modal.close()
+    showModalButton.addEventListener("click", () => {
+        modal.showModal()
         })
-    </script>
-</div>
+
+    closeModalButton.addEventListener('click', () => {
+        modal.close()
+    })
+</script>

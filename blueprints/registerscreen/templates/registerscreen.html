@@ -25,6 +25,29 @@
         <br />
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
+    <!-- I really wanna add bootstrap to make these look better with the header and footer but yeah-->
+    <!-- doesnt seem to work perfectly yet but it shows what i want it to show i guess so far-->
+ {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+                {% if category == 'error' %}
+              <div class="alert alert-danger" role="alert">
+                {{ message }}
+              <button type="button" class="close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+              </div>
+                {% else %}
+                <div class="alert alert-success" role="alert">
+                {{ message }}
+              <button type="button" class="close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+              </div>
+                {% endif %}
+              {% endfor %}
+          {% endif %}
+      {% endwith %}
 
 
 </body>

@@ -12,6 +12,7 @@ class WP2DatabaseGenerator:
 
     def generate_database(self):
         self.create_table_questions()
+        self.create_table_questions_unsorted()
         self.create_table_users()
         self.create_table_prompts()
         if self.create_initial_data:
@@ -63,6 +64,19 @@ class WP2DatabaseGenerator:
         self.__execute_transaction_statement(create_statement)
         print("✅ Questions table created")
 
+    def create_table_questions_unsorted(self):
+        create_statement = """
+        CREATE TABLE IF NOT EXISTS questions_unsorted (
+        questions_id TEXT PRIMARY KEY,
+        question TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        subject TEXT NOT NULL,
+        level TEXT NOT NULL,
+        year INTEGER NOT NULL
+        );
+        """
+        self.__execute_transaction_statement(create_statement)
+        print("✅ Unsorted questions table created")
 
 
     def insert_admin_user(self):

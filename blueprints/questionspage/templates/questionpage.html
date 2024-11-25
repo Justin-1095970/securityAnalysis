@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %} Dashboard Toetsvragen {% endblock %}
+
+{% block content %}
+ <!-- Inhoud van de pagina... -->
+<table>
+    <thead>
+        <tr>
+            <th>Vraag</th>
+            <th>Vak</th>
+            <th>Onderwijsniveau</th>
+            <th>Leerjaar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for question in all_questions %}
+        <tr>
+        <td>
+            <a class="openDetailsModalButton"
+               data-question="{{ question['question'] }}"
+               data-question-id="{{ question['questions_id'] }}"
+               data-answer="{{ question['answer'] }}"
+               data-subject="{{ question['subject'] }}"
+               data-level="{{ question['level'] }}"
+               data-year="{{ question['year'] }}">
+                {{ question['question'] }}</a></td>
+            <td>{{ question['answer']}}</td>
+            <td>{{ question['subject'] }}</td>
+            <td>{{ question['level'] }}</td>
+            <td>{{ question['year'] }}</td>
+            <td><button type="button" class="openDetailsModalButton"
+                data-question="{{ question['question'] }}"
+                data-question-id="{{ question['questions_id'] }}"
+                data-answer="{{ question['answer'] }}"
+                data-subject="{{ question['subject'] }}"
+                data-level="{{ question['level'] }}"
+                data-year="{{ question['year'] }}">
+                Details</button></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

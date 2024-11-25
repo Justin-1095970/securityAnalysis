@@ -8,4 +8,4 @@ home_screen_bp = Blueprint('home_screen', __name__, template_folder='templates')
 def home_page():
     if 'user' not in session:
         return redirect(url_for('login_screen.login_page'))
-    return render_template('homepage.html')
+    return render_template('homepage.html') #Bad practice. Replace with a seperate @login_required route after the initial one.

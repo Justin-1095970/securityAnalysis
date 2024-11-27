@@ -28,5 +28,9 @@ def delete_question():
     except sqlite3.Error as e:
         print(f'Error: {e}')
 
+def import_questions():
+    pass
+
+
 
 

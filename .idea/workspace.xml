@@ -5,14 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/blueprints/questionspage/templates/importdata_modal.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/blueprints/questionspage/templates/showdetails_modal.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/blueprints/questionspage/questionspage.py" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/questionspage/questionspage.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/blueprints/questionspage/templates/questionpage.html" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/questionspage/templates/questionpage.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/question.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/question.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -11,6 +11,7 @@ def register_page():
         display_name = request.form.get('username')
         login = request.form.get('email')
         password = request.form.get('password')
+        is_admin = request.form.get('is_admin')
 
         conn = sqlite3.connect('databases/database.db')
         cursor = conn.cursor()
@@ -27,8 +28,8 @@ def register_page():
             flash('Password must be at least 7 characters', category='error')
         else:
             hashed_password = generate_password_hash(password, method='pbkdf2:sha256')
-            cursor.execute("INSERT INTO users (login, password, display_name) VALUES (?, ?, ?)",
-                              (login, hashed_password, display_name))
+            cursor.execute("INSERT INTO users (login, password, display_name, is_admin) VALUES (?, ?, ?, ?)",
+                              (login, hashed_password, display_name, is_admin))
             conn.commit()
             flash('Account has been created!', category='success')
             conn.close()

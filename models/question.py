@@ -7,11 +7,11 @@ class UnsortedQuestion:
         self.cursor, self.con = database.connect_db()
 
     def show_question(self, id):
-        question = self.cursor.execute('SELECT * FROM question WHERE id = ?', (id,)).fetchone()
+        question = self.cursor.execute('SELECT * FROM questions_unsorted WHERE id = ?', (id,)).fetchone()
         return question
 
     def show_all_questions(self):
-        questions = self.cursor.execute('SELECT * FROM question').fetchall()
+        questions = self.cursor.execute('SELECT * FROM questions_unsorted').fetchall()
         return questions
 
 

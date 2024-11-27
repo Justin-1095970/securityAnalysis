@@ -1,0 +1,58 @@
+<!-- I am a short segment of HTML file to be imported where needed. I create a modal window that
+shows the details of the given prompt. It's called by using listening to the class "openDetailsModalButton"-->
+<dialog id="detailsmodal">
+    <label for="questionText">Vraag:</label><br>
+    <p id="questionText"></p><br>
+
+    <label for="questionID">ID:</label><br>
+    <p id="questionID"></p><br>
+
+    <label for="answerText">Antwoord:</label><br>
+    <p id="answerText"></p><br>
+
+    <label for="subjectText">Vak:</label><br>
+    <p id="subjectText"></p><br>
+
+    <label for="levelText">Onderwijsniveau:</label><br>
+    <p id="levelText"></p><br>
+
+    <label for="yearText">Leerjaar:</label><br>
+    <p id="yearText"></p><br>
+
+    <form action="./delete_question" method="POST">
+        <input type="hidden" name="question_id" id="question_id" value="">
+        <button type="submit">Vraag Verwijderen</button>
+    </form>
+
+    <button type="button" id="closeDetailsModalButton">Venster Sluiten</button>
+</dialog>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const showDetailsModalButtons = document.querySelectorAll(".openDetailsModalButton");
+        const closeDetailsModalButton = document.getElementById("closeDetailsModalButton");
+        const detailsModal = document.getElementById("detailsmodal");
+
+        showDetailsModalButtons.forEach(button => {
+            button.addEventListener("click", () => {
+
+                document.getElementById('questionText').textContent = button.getAttribute("data-question");
+                document.getElementById('questionID').textContent = button.getAttribute("data-question-id");
+                document.getElementById('answerText').textContent = button.getAttribute("data-answer");
+                document.getElementById('subjectText').textContent = button.getAttribute("data-subject");
+                document.getElementById('levelText').textContent = button.getAttribute("data-level");
+                document.getElementById('yearText').textContent = button.getAttribute("data-year");
+
+                // Set the hidden input value for form submission
+                document.getElementById('question_id').value = button.getAttribute("data-question-id");
+
+                // Open the modal
+                detailsModal.showModal();
+            });
+        });
+
+        // Attach click listener to close the modal
+        closeDetailsModalButton.addEventListener("click", () => {
+            detailsModal.close();
+        });
+    });
+  </script>

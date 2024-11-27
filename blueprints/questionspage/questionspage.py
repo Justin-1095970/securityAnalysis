@@ -15,3 +15,18 @@ def questions_page():
 
     return render_template('questionpage.html', all_questions=all_questions)
 
+@questions_page_bp.route('/delete_question', methods=['GET', 'POST'])
+def delete_question():
+    if 'user' not in session:
+        return redirect(url_for('login_screen.login_page')) #Bad practice. Replace.
+
+    questionModel = UnsortedQuestion()
+    try:
+        questionModel.delete_question(id)
+        print(f'Successfully deleted question {id}')
+        return redirect(url_for('questions_page.questions_page'))
+    except sqlite3.Error as e:
+        print(f'Error: {e}')
+
+
+

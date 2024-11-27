@@ -1,5 +1,6 @@
+import sqlite3
+
 from flask import Flask, Blueprint, render_template, request, redirect, url_for, session, flash
-from models.register import *
 from werkzeug.security import generate_password_hash, check_password_hash
 
 register_screen_bp = Blueprint('register_screen', __name__, template_folder='templates')
@@ -7,27 +8,35 @@ register_screen_bp = Blueprint('register_screen', __name__, template_folder='tem
 @register_screen_bp.route('/', methods=['GET', 'POST'])
 def register_page():
     if request.method == "POST":
-        username = request.form.get('username')
-        email = request.form.get('email')
+        display_name = request.form.get('username')
+        login = request.form.get('email')
         password = request.form.get('password')
 
+        conn = sqlite3.connect('databases/database.db')
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM users WHERE login = ?", (login,))
+        user = cursor.fetchone()
 
-        if len(email) < 4:
+        if user:
+            flash('Email already exists', category='error')
+        if len(login) < 4:
             flash('Email must be at least 4 characters', category='error')
-        elif len(username) < 2:
+        elif len(display_name) < 2:
             flash('Username must be at least 2 characters', category='error')
         elif len(password) < 7:
             flash('Password must be at least 7 characters', category='error')
         else:
-            register_task = Register()
-            new_register = register_task.create_user(username, email, password=generate_password_hash(password, method='sha256'))
+            hashed_password = generate_password_hash(password, method='pbkdf2:sha256')
+            cursor.execute("INSERT INTO users (login, password, display_name) VALUES (?, ?, ?)",
+                              (login, hashed_password, display_name))
+            conn.commit()
             flash('Account has been created!', category='success')
+            conn.close()
 
 
+            return redirect(url_for('home_screen.home_page'))
 
-        if new_register:
-            return redirect('/loginscreen')
-
+        conn.close()
 
     return render_template("registerscreen.html")
 

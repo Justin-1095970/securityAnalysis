@@ -40,18 +40,19 @@
         {% endfor %}
     </tbody>
 </table>
-    <button type="button" class="questionmodal-bttn">Vragen Importeren...</button>
-    <dialog class="import-data-model"> <!-- I'm being inconsistent with variable naming. This is because I need to wean off of camelCase. From this point forward I will-use-kebab-case, and fix previous inconsistencies later. -->
-        <form method="POST" action="{{url_for('questionspage.')}}">
+    <button type="button" class="questionmodal-bttn" id="questionmodal-bttn">Vragen Importeren...</button>
+    <dialog class="import-data-modal" id="import-data-modal"> <!-- I'm being inconsistent with variable naming. This is because I need to wean off of camelCase. From this point forward I will-use-kebab-case, and fix previous inconsistencies later. -->
+        <form method="POST" action="{{url_for('questions_page.import_questions')}}">
             <label for="json-upload">Importeren vanuit JSON...</label>
             <input type="file" name="json-input" id="json-input">
         </form>
+        <button id="closemodal-bttn">Sluiten</button>
     </dialog>
 
 <script>
     const showModalButton = document.getElementById("questionmodal-bttn");
     const closeModalButton = document.getElementById("closemodal-bttn");
-    const modal = document.getElementById("quesitonmodal");
+    const modal = document.getElementById("import-data-modal");
 
 
     showModalButton.addEventListener("click", () => {

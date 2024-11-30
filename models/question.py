@@ -14,4 +14,6 @@ class UnsortedQuestion:
         questions = self.cursor.execute('SELECT * FROM questions_unsorted').fetchall()
         return questions
 
+    def import_json(self):
+        pass
 

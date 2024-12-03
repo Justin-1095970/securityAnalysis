@@ -14,3 +14,7 @@ def show_users():
 
    return render_template("userspage.html", users=all_users)
 
+def edit_users():
+
+   return render_template("editusers.html")
+

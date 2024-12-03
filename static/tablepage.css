@@ -1,0 +1,8 @@
+table {
+  padding: 50px
+}
+
+/* Apparently you can use this 'nth-child(even/odd) to alternate things like this. */
+tr:nth-child(even) {
+    background-color: #F2F6FF;
+}

@@ -20,7 +20,7 @@ class WP2DatabaseGenerator:
 
     def create_table_users(self):
         create_statement = """
-        CREATE TABLE IF NOT EXISTS users (
+        CREATE TABLE IF NOT EXISTS userspage (
             user_id INTEGER PRIMARY KEY AUTOINCREMENT,
             login TEXT NOT NULL,
             password TEXT NOT NULL,
@@ -40,7 +40,7 @@ class WP2DatabaseGenerator:
             questions_count INTEGER NOT NULL DEFAULT 0,
             questions_correct INTEGER NOT NULL DEFAULT 0,
             date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (user_id) REFERENCES users(user_id)            
+            FOREIGN KEY (user_id) REFERENCES userspage(user_id)            
             );
         """
         self.__execute_transaction_statement(create_statement)
@@ -56,7 +56,7 @@ class WP2DatabaseGenerator:
             rtti TEXT,
             exported BOOLEAN DEFAULT FALSE,
             date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (user_id) REFERENCES users(user_id),
+            FOREIGN KEY (user_id) REFERENCES userspage(user_id),
             FOREIGN KEY (prompts_id) REFERENCES prompts(prompts_id)            
             );
         """
@@ -70,9 +70,9 @@ class WP2DatabaseGenerator:
             ( "krugw@hr.nl", "geheim", "Gerard van Kruining", 1),
             ( "vried@hr.nl", "geheimer", "Diederik de Vries", 0),
         ]
-        insert_statement = "INSERT INTO users (login, password, display_name, is_admin) VALUES (?, ?, ?, ?);"
+        insert_statement = "INSERT INTO userspage (login, password, display_name, is_admin) VALUES (?, ?, ?, ?);"
         self.__execute_many_transaction_statement(insert_statement, users)
-        print("✅ Default teachers / users created")
+        print("✅ Default teachers / userspage created")
 
     # Transacties zijn duur, dat wil zeggen, ze kosten veel tijd en CPU kracht. Als je veel insert doet
     # bundel je ze in één transactie, of je gebruikt de SQLite executemany methode.

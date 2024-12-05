@@ -33,4 +33,17 @@ class Prompt:
             print(f"Couldn't delete prompt. An Error has occurred: {e}")
             return False
 
+    def edit_prompt (self,id):
+        try:
+            self.cursor.excecute('Update prompts SET prompt= ? where prompts_id = ?', (new_prompt,id))
+            self.con.commit()
+            print(f"Succesfully updated prompt with the ID of {id}")
+            return True
+        except sqlite3.Error as e:
+            print(f"Couldn't update prompt. An Error has occurred: {e}")
+            return False
+
+
+
+
 

@@ -1,3 +1,5 @@
+from click import prompt
+
 from models.database import Database
 import sqlite3
 
@@ -42,6 +44,28 @@ class Prompt:
         except sqlite3.Error as e:
             print(f"Couldn't update prompt. An Error has occurred: {e}")
             return False
+
+    def add_comment (self, comment_id, content):
+        try:
+            self.cursor.execute('INSERT INTO comments (prompt_id, content) values (?,?)', (comment_id, content))
+            self.con.commit()
+            print(f"Succesfully added comment with the ID of {comment_id}")
+            return True
+        except sqlite3.Error as e:
+            print(f"Couldn't add comment. An Error has occurred: {e}")
+            return False
+
+    def get_comment(self, comment_id):
+        try:
+            comments = self.cursor.execute('SELECT * FROM comments WHERE comment_id = ?', (comment_id,)).fetchall()
+            return comments
+        except sqlite3.Error as e:
+            print(f"Couldn't get comment. An Error has occurred: {e}")
+            return None
+
+
+
+
 
 
 

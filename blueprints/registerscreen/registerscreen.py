@@ -13,6 +13,11 @@ def register_page():
         password = request.form.get('password')
         is_admin = request.form.get('is_admin')
 
+        print(f"is admin : {is_admin}")
+
+        is_admin = int(is_admin) if request.form.get('is_admin') else 0
+        print(f"converted is admin value: {is_admin}")
+
         conn = sqlite3.connect('databases/database.db')
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM users WHERE login = ?", (login,))
@@ -30,6 +35,7 @@ def register_page():
             hashed_password = generate_password_hash(password, method='pbkdf2:sha256')
             cursor.execute("INSERT INTO users (login, password, display_name, is_admin) VALUES (?, ?, ?, ?)",
                               (login, hashed_password, display_name, is_admin))
+            print(f"values: login={login}, password={hashed_password}, display_name={display_name}, is_admin={is_admin}")
             conn.commit()
             flash('Account has been created!', category='success')
             conn.close()

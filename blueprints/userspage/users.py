@@ -1,5 +1,4 @@
 from flask import Flask, Blueprint, render_template, request, redirect, url_for, session, flash
-from models.users import *
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -20,6 +19,7 @@ def show_users():
 
 @edit_users_screen_bp.route('/<int:user_id>', methods=['GET', 'POST'])
 def edit_users(user_id):
+    print(f"Received user_id: {user_id}")
     conn = sqlite3.connect('databases/database.db')
     cursor = conn.cursor()
 

@@ -57,7 +57,7 @@ class Prompt:
                 return True
             except sqlite3.Error as e:
                 print(f"Couldn't update prompt. An Error has occurred: {e}")
-                return Fals
+                return False
 
 
 

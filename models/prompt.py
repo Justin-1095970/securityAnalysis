@@ -1,5 +1,6 @@
 from click import prompt
 
+from blueprints.promptmanager.promptmanager import add_prompt
 from models.database import Database
 import sqlite3
 
@@ -25,6 +26,14 @@ class Prompt:
             print(f"An Error has occurred: {e}")
             return False
 
+    def  is_admin(self, user_id):
+        try:
+            roles = self.cursor.execute('SELECT * FROM roles WHERE user_id = ?', (user_id,)).fetchall()
+            return roles [1] == 'admin'
+        except sqlite3.Error as e:
+            print(f"Couldn't get role. An Error has occurred: {e}")
+            return False
+
     def remove_prompt(self, id):
         try:
             self.cursor.execute('DELETE FROM prompts WHERE prompts_id = ?', (id,))
@@ -37,13 +46,22 @@ class Prompt:
 
     def edit_prompt (self,id):
         try:
-            self.cursor.excecute('Update prompts SET prompt= ? where prompts_id = ?', (new_prompt,id))
-            self.con.commit()
-            print(f"Succesfully updated prompt with the ID of {id}")
-            return True
-        except sqlite3.Error as e:
-            print(f"Couldn't update prompt. An Error has occurred: {e}")
-            return False
+            role = self.cursor.excecute('Update prompts SET prompt= ? where prompts_id = ?', (add_prompt,id))
+            if role = none or role = [0] !='admin':
+                print(f"Acces denied, only admins can edit prompts.")
+                return False
+            try:
+                self.cursor.execute('UPDATE prompts SET prompt = ? WHERE prompts_id = ?', (add_prompt, id))
+                self.con.commit()
+                print(f"Succesfully updated prompt with the ID of {id}")
+                return True
+            except sqlite3.Error as e:
+                print(f"Couldn't update prompt. An Error has occurred: {e}")
+                return Fals
+
+
+
+
 
     def add_comment (self, comment_id, content):
         try:
@@ -63,13 +81,6 @@ class Prompt:
             print(f"Couldn't get comment. An Error has occurred: {e}")
             return None
 
-    def  is_admin(self, user_id):
-        try:
-            roles = self.cursor.execute('SELECT * FROM roles WHERE user_id = ?', (user_id,)).fetchall()
-            return roles [1] == 'admin'
-        except sqlite3.Error as e:
-            print(f"Couldn't get role. An Error has occurred: {e}")
-            return False
 
 
 

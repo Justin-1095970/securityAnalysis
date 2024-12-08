@@ -25,6 +25,12 @@ shows the details of the given prompt. It's called by using listening to the cla
         <button type="submit">Prompt Verwijderen</button>
       </form>
 
+      <form action="./edit_prompt" method="POST">
+      <textarea id="editPromptText" rows="5" cols="50"></textarea><br>
+          <button id="Button" id="saveEditButton">Save Changes</button>
+      </form>
+
+    <button type="button" id="saveEditButton">Venster Sluiten</button>
     <button type="button" id="closeDetailsModalButton">Venster Sluiten</button>
   </dialog>
   <script>

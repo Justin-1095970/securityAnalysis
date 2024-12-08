@@ -63,6 +63,15 @@ class Prompt:
             print(f"Couldn't get comment. An Error has occurred: {e}")
             return None
 
+    def  is_admin(self, user_id):
+        try:
+            roles = self.cursor.execute('SELECT * FROM roles WHERE user_id = ?', (user_id,)).fetchall()
+            return roles [1] == 'admin'
+        except sqlite3.Error as e:
+            print(f"Couldn't get role. An Error has occurred: {e}")
+            return False
+
+
 
 
 

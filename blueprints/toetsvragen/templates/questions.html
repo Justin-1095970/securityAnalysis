@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Toetsvragen Lijst{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1>Toetsvragen lijst</h1>
+        <div class="filter">
+            <form method="GET" action="/questions">
+                <input type="text" name="search" placeholder="Zoekwoord" value="{{ request.args.get('search', '')}}">
+                <select name="vak">
+                    <option value="">Alle vakken</option>
+                    <option value="biologie" {% if vak_filter == 'biologie' %}selected{% endif %}>Biologie</option>
+
+                </select>
+                <button type="submit">Ververs</button> <!-- ververs meaning refresh? ugh so many features-->
+            </form>
+        </div>
+        <table>
+            <thread>
+                <tr>
+                    <th>Vraag</th>
+                    <th>Vak</th>
+                    <th>Invoer datum</th>
+                    <th>Taxonomie</th>
+                </tr>
+            </thread>
+            <tbody>
+            {% for question in questions %}
+            <tr>
+                <td>{{ questions['question'] }}</td>
+                <td>{{ questions['vak'] }}</td>
+                <td>{{ questions['question_index'] }}</td>
+                <td><button>Indexeer</button></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="pagination">
+            <a href="?page={{ page - 1 }}"{% if page < 1 %}class="disabled"{% endif %}Vorige 10</div>
+            <a href="?page={{ page + 1 }}">Volgende 10</a>
+        </div>
+    </div>
+
+{% endblock %}

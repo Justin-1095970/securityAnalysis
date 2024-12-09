@@ -47,4 +47,3 @@ def import_questions():
     except Exception as e:
         print(f'Error importing questions: {e}')
         return redirect(url_for('questions_page.questions_page'))
-

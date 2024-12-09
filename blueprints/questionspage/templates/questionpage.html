@@ -1,53 +1,57 @@
 {% extends "base.html" %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='questionpage.css') }}">
+{% endblock %}
 {% block title %} Dashboard Toetsvragen {% endblock %}
 
 {% block content %}
- <!-- Inhoud van de pagina... -->
-<table>
-    <thead>
-        <tr>
-            <th>Vraag</th>
-            <th>Vak</th>
-            <th>Onderwijsniveau</th>
-            <th>Leerjaar</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for question in all_questions %}
-        <tr>
-        <td>
-            <a class="openDetailsModalButton"
-               data-question="{{ question['question'] }}"
-               data-question-id="{{ question['questions_id'] }}"
-               data-answer="{{ question['answer'] }}"
-               data-subject="{{ question['subject'] }}"
-               data-level="{{ question['level'] }}"
-               data-year="{{ question['year'] }}">
-                {{ question['question'] }}</a></td>
-            <td>{{ question['subject'] }}</td>
-            <td>{{ question['level'] }}</td>
-            <td>{{ question['year'] }}</td>
-            <td><button type="button" class="openDetailsModalButton"
-                data-question="{{ question['question'] }}"
-                data-question-id="{{ question['questions_id'] }}"
-                data-answer="{{ question['answer'] }}"
-                data-subject="{{ question['subject'] }}"
-                data-level="{{ question['level'] }}"
-                data-year="{{ question['year'] }}">
-                Details</button></td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-    <button type="button" class="questionmodal-bttn" id="questionmodal-bttn">Vragen Importeren...</button>
-    <dialog class="import-data-modal" id="import-data-modal"> <!-- I'm being inconsistent with variable naming. This is because I need to wean off of camelCase. From this point forward I will-use-kebab-case, and fix previous inconsistencies later. -->
-        <form method="POST" action="{{url_for('questions_page.import_questions')}}">
-            <label for="json-upload">Importeren vanuit JSON...</label>
-            <input type="file" name="json-input" id="json-input">
-            <button type="submit">Importeren</button>
-        </form>
-        <button id="closemodal-bttn">Sluiten</button>
-    </dialog>
+    <div class="scrollable-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Vraag</th>
+                    <th>Vak</th>
+                    <th>Onderwijsniveau</th>
+                    <th>Leerjaar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for question in all_questions %}
+                <tr>
+                <td>
+                    <a class="openDetailsModalButton"
+                       data-question="{{ question['question'] }}"
+                       data-question-id="{{ question['questions_id'] }}"
+                       data-answer="{{ question['answer'] }}"
+                       data-subject="{{ question['subject'] }}"
+                       data-level="{{ question['level'] }}"
+                       data-year="{{ question['year'] }}">
+                        {{ question['question'] }}</a></td>
+                    <td>{{ question['subject'] }}</td>
+                    <td>{{ question['level'] }}</td>
+                    <td>{{ question['year'] }}</td>
+                    <td><button type="button" class="openDetailsModalButton"
+                        data-question="{{ question['question'] }}"
+                        data-question-id="{{ question['questions_id'] }}"
+                        data-answer="{{ question['answer'] }}"
+                        data-subject="{{ question['subject'] }}"
+                        data-level="{{ question['level'] }}"
+                        data-year="{{ question['year'] }}">
+                        Details</button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+            <button type="button" class="questionmodal-bttn" id="questionmodal-bttn">Vragen Importeren...</button>
+            <dialog class="import-data-modal" id="import-data-modal"> <!-- I'm being inconsistent with variable naming. This is because I need to wean off of camelCase. From this point forward I will-use-kebab-case, and fix previous inconsistencies later. -->
+                <form method="POST" action="{{url_for('questions_page.import_questions')}}">
+                    <label for="json-upload">Importeren vanuit JSON...</label>
+                    <input type="file" name="json-input" id="json-input">
+                    <button type="submit">Importeren</button>
+                </form>
+                <button id="closemodal-bttn">Sluiten</button>
+            </dialog>
+    </div>
 
 <script>
     const showModalButton = document.getElementById("questionmodal-bttn");

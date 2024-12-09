@@ -17,6 +17,7 @@ class Prompt:
     def add_prompt(self, userid, prompt, questions=0, accuracy=0):
         try:
             self.cursor.execute('INSERT INTO prompts (user_id, prompt, questions_count, questions_correct) VALUES (?,?,?,?)', (userid, prompt, questions, accuracy))
+            self.con.commit()
             return True
         except sqlite3.Error as e:
             print(f"An Error has occurred: {e}")

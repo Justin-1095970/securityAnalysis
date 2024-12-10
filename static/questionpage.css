@@ -5,6 +5,20 @@ body {
     padding: 0;
 }
 
+.content-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #041F74; /*me gusta el dark blue!*/
+    margin-bottom: 10px;
+}
+
 h1 {
     text-align: center;
     color: #333;
@@ -12,9 +26,8 @@ h1 {
 }
 
 .scrollable-container{
-    width: 80%;
+    width: 100%;
     max-height: 400px;
-    margin: 20px auto;
     overflow-y: auto;
     border: 1px solid #ddd;
     border-radius: 5px;
@@ -35,9 +48,53 @@ table th, table td {
 
 table th {
     background-color: #f4f4f4;
+    color: #041F74;
     position: sticky;
     top: 0;
     z-index: 2;
+}
+
+table td button {
+    font-size: 14px;
+    padding: 6px 12px;
+    background-color: #0041F7;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+table td button:hover{
+    background-color: #004DF5;
+}
+
+.primary-btn {
+    background-color: #3DBB; /*test correct has some good taste in colors icant lie, prolly gon fix the colors more later*/
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: block;
+    margin-left: auto; /*thank God i have a experience with css, dont worry  with thes ebuttons css!!!!!!!!!*/
+}
+
+.primary-btn:hover {
+    background-color: #2A8A40;
+}
+
+.secondary-btn {
+    background-color: #FFE01B;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor:pointer;
+}
+
+.secondary-btn:hover {
+    background-color: #2A8A40;
 }
 
 dialog {
@@ -49,17 +106,13 @@ dialog {
     background-color: #fff;
 }
 
-dialog button {
-    display: block;
-    margin: 20px auto 0;
-    padding: 10px 20px;
-    border: none;
-    background: #007bff;
-    color: #fff;
-    border-radius: 5px;
-    cursor: pointer;
+dialog::backdrop{
+    background-color: rgba(97, 31, 31, 0.5);
 }
 
-dialog button:hover {
-    background: #0056b3;
+dialog button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 16px;
+    font-size: 14px;
 }

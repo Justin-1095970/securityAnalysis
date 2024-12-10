@@ -1,12 +1,20 @@
-const showModalButton = document.getElementById("promptmodal_bttn");
-const closeModalButton = document.getElementById("closemodal_bttn");
-const modal = document.getElementById("promptmodal")
+document.addEventListener("DOMContentLoaded", () => {
+    const detailsModal = document.getElementById("detailsModal");
+    const closeDetailsModal = document.getElementById("closeDetailsModal");
 
+    document.querySelectorAll(".openDetailsModal").forEach(el => {})
+        button.addEventListener("click", closeDetailsModal){
+        document.getElementById("questionText").textContent = button.dataset.question;
+        document.getElementById("questionID").textContent = button.dataset.question;
+        document.getElementById("answerText").textContent = button.dataset.question;
+        document.getElementById("subjectText").textContent = button.dataset.question;
+        document.getElementById("levelText").textContent = button.dataset.question;
+        document.getElementById("yearText").textContent = button.dataset.question;
 
-showModalButton.addEventListener("click", () => {
-    modal.showModal()
-    })
+        detailsModal.showModal()
+    }
 
-closeModalButton.addEventListener('click', () => {
-    modal.classList.remove("open")
+    closeDetailsModal.addEventListener("click", () => {}
+        detailsModal.close();
+    )
 })

@@ -6,7 +6,7 @@ from blueprints.promptmanager.promptmanager import prompt_screen_bp
 from blueprints.questionspage.questionspage import questions_page_bp
 
 app = Flask(__name__)
-app.secret_key = 'secretzzzz' #obviously NOT secure, just for dev purposes!
+app.secret_key = 'secretzzzz' #obviously NOT secure, just for dev purposes a!
 app.register_blueprint(login_screen_bp, url_prefix='/login')
 app.register_blueprint(home_screen_bp, url_prefix='/home')
 app.register_blueprint(prompt_screen_bp, url_prefix='/prompts')

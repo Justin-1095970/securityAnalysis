@@ -51,7 +51,13 @@
                 </form>
                 <button id="closemodal-bttn">Sluiten</button>
             </dialog>
+
+
     </div>
+{% include "showdetails_modal.html" %}
+
+<script src="{{ url_for('static', filename='promptmodal.js') }}"></script>
+{% endblock %}
 
 <script>
     const showModalButton = document.getElementById("questionmodal-bttn");

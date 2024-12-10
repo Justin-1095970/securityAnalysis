@@ -38,8 +38,12 @@ class Prompt:
             print(f"Error checking role: {e}")
             return False
 
-    def remove_prompt(self, id):
+    def remove_prompt(self, id, user_id):
         try:
+            if not self.is_admin(user_id):
+                print("Access denied: Only admins can delete prompts.")
+                return False
+
             self.cursor.execute('DELETE FROM prompts WHERE prompts_id = ?', (id,))
             self.con.commit()
             print(f"Successfully deleted prompt with the ID of {id}")
@@ -50,13 +54,11 @@ class Prompt:
 
     def edit_prompt(self, id, new_prompt, user_id):
         try:
-            # Check if the user is an admin
             role = self.cursor.execute('SELECT role FROM users WHERE user_id = ?', (user_id,)).fetchone()
             if role is None or role[0] != 'admin':
                 print("Access denied: Only admins can edit prompts.")
                 return False
 
-            # Update the prompt
             self.cursor.execute('UPDATE prompts SET prompt = ? WHERE prompts_id = ?', (new_prompt, id))
             self.con.commit()
             print(f"Successfully updated prompt with the ID of {id}")

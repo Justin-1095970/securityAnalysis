@@ -39,6 +39,18 @@ def delete_prompt():
     else:
         return redirect(url_for('prompt_screen.prompt_screen')) #And give an error message
 
+    user_id = session['user']
+
+    promptModel = Prompt()
+
+    if promptModel.is_admin(user_id):
+        if promptModel.remove_prompt(prompt_id):
+            return redirect(url_for('prompt_screen.prompt_screen'))
+        else:
+            return redirect(url_for('prompt_screen.prompt_screen'))
+    else:
+        return redirect(url_for('prompt_screen.prompt_screen'))
+
 
 
 

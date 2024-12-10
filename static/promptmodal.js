@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const detailsModal = document.getElementById("detailsModal");
     const closeDetailsModal = document.getElementById("closeDetailsModal");
 
-    document.querySelectorAll(".openDetailsModal").forEach(el => {})
-        button.addEventListener("click", closeDetailsModal){
+    document.querySelectorAll(".openDetailsModal").forEach(button => {
+        button.addEventListener("click", () => {
         document.getElementById("questionText").textContent = button.dataset.question;
         document.getElementById("questionID").textContent = button.dataset.question;
         document.getElementById("answerText").textContent = button.dataset.question;
@@ -12,9 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("yearText").textContent = button.dataset.question;
 
         detailsModal.showModal()
-    }
 
-    closeDetailsModal.addEventListener("click", () => {}
+        });
+    });
+    closeDetailsModal.addEventListener("click", () => {
         detailsModal.close();
-    )
-})
+    });
+});

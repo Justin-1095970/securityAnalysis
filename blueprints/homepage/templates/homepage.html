@@ -2,12 +2,99 @@
 {% block title %} Home {% endblock %}
 
 {% block content %}
+    <div class="container">
+        <section class="my-4">
+            <h2 class="h4">Unsorted Questions Overview</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thread>
+                        <tr>
+                            <th>Vraag</th>
+                            <th>Vak</th>
+                            <th>Onderwijsniveau</th>
+                            <th>Leerjaar</th>
+                        </tr>
+                    </thread>
+                    <tbody>
+                        {% for question in unsorted_questions %}
+                        <tr>
+                            <td>{{ question['question']}}</td>
+                            <td>{{ question['subject']}}</td>
+                            <td>{{ question['level']}}</td>
+                            <td>{{ question['year']}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="my-4">
+            <h2 class="h4">Recent Prompts</h2>
+            <ul class="list-group">
+                {% for prompt in recent_prompts %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ prompt[''] }}
+                    <span class="badge bg-primary">{{ prompt['datum'] }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+
  <!-- Inhoud van de pagina... -->
-    <p>This is the home page. Here I want to have:</p>
-    <ul>
-        <li>A short overview of some of the unsorted questions</li>
-        <li>A short recent history of prompts, with the most recent one on top</li>
-        <li>A nice visual representation of which prompts have been the most accurate</li>
-        <li>Probably some other things...</li>
-    </ul>
+        <section class="my-4">
+            <h2 class="h4">Prompt Accuracy</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+                <div class="col-md-6">
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        This chart shows which prompt has been the most accurate over time.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const labels = ["Prompt A", "Prompt B", "Prompt C"];
+            const data = [75, 10, 20];
+
+            const ctx = document.getElementById('accuracyChart').getContext('2d')
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Accuracy %',
+                        data: data,
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(54, 192, 192, 0.5)',
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(54, 192, 192, 0.5)',
+                        ],
+                        borderWidth: 1,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
 {% endblock %}

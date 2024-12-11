@@ -17,7 +17,7 @@ def show_users():
     return render_template("userspage.html", users=all_users)
 
 
-@edit_users_screen_bp.route('/<int:user_id>', methods=['GET', 'POST'])
+@edit_users_screen_bp.route('/<user_id>', methods=['GET', 'POST'])
 def edit_users(user_id):
     print(f"Received user_id: {user_id}")
     conn = sqlite3.connect('databases/database.db')

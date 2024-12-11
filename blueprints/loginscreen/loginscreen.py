@@ -14,7 +14,7 @@ def login_page():
         #The following is supposed to: open the database, create a cursor (don't fully understand those yet), extract the password from the username and close.
         connection = sqlite3.connect('databases/database.db')
         cur = connection.cursor()
-        cur.execute("SELECT user_id, password FROM userspage WHERE login = ?", (username,))
+        cur.execute("SELECT user_id, password FROM users WHERE login = ?", (username,))
         result = cur.fetchone()
         connection.close()
 

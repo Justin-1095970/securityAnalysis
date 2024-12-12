@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="merge of the century, if this goes wrong we all go down!!!">
+    <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="Trying to fix some things regarding admin">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/blueprints/homepage/templates/homepage.html" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/homepage/templates/homepage.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/blueprints/userspage/users.py" beforeDir="false" afterPath="$PROJECT_DIR$/blueprints/userspage/users.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/promptmodal.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/promptmodal.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/databases/database.db" beforeDir="false" afterPath="$PROJECT_DIR$/databases/database.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/prompt.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/prompt.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,6 +74,7 @@
     "Python.database_generator.executor": "Run",
     "Python.home.executor": "Debug",
     "Python.loginscreen.executor": "Run",
+    "Python.promptmanager.executor": "Run",
     "Python.wp2-2024-mvc-syntaxterror.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
@@ -102,7 +101,7 @@
       <recent name="C:\Users\Trash\PycharmProjects\wp2-2024-mvc-syntaxterror" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.wp2-2024-mvc-syntaxterror">
+  <component name="RunManager">
     <configuration name="wp2-2024-mvc-syntaxterror" type="PythonConfigurationType" factoryName="Python">
       <module name="wp2-2024-mvc-syntaxterror" />
       <option name="ENV_FILES" value="" />
@@ -203,7 +202,15 @@
       <option name="project" value="LOCAL" />
       <updated>1733855499092</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Trying to fix some things regarding admin">
+      <option name="closed" value="true" />
+      <created>1734019754561</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1734019754561</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,14 +248,16 @@
     <MESSAGE value="-attempting to make the detail button work.&#10;-attempting to make javascript work -_-&#10;honestly hate this project. sorry." />
     <MESSAGE value="+added bootstrap and made the website look a bit better, but gotta fix a lot more,&#10;+figured ill look the website look nice, was tired of python + javascript&#10;+i will figure javascript+python later for more features." />
     <MESSAGE value="merge of the century, if this goes wrong we all go down!!!" />
-    <option name="LAST_COMMIT_MESSAGE" value="merge of the century, if this goes wrong we all go down!!!" />
+    <MESSAGE value="Trying to fix some things regarding admin" />
+    <option name="LAST_COMMIT_MESSAGE" value="Trying to fix some things regarding admin" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$promptmanager.coverage" NAME="promptmanager Coverage Results" MODIFIED="1734019036102" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/blueprints/promptmanager" />
     <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$home.coverage" NAME="home Coverage Results" MODIFIED="1731854024545" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/blueprints/homepage" />
-    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$app.coverage" NAME="app Coverage Results" MODIFIED="1732394127855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$database_generator.coverage" NAME="database_generator Coverage Results" MODIFIED="1732008088855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/lib/database" />
-    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$Flask__app_py_.coverage" NAME="Flask (app.py) Coverage Results" MODIFIED="1733854591399" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
     <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$wp2_2024_mvc_syntaxterror.coverage" NAME="wp2-2024-mvc-syntaxterror Coverage Results" MODIFIED="1733857450076" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
-    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$loginscreen.coverage" NAME="loginscreen Coverage Results" MODIFIED="1732011018754" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/blueprints/loginscreen" />
+    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$loginscreen.coverage" NAME="loginscreen Coverage Results" MODIFIED="1733921328335" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/blueprints/loginscreen" />
+    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$Flask__app_py_.coverage" NAME="Flask (app.py) Coverage Results" MODIFIED="1734020120721" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$database_generator.coverage" NAME="database_generator Coverage Results" MODIFIED="1732008088855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/lib/database" />
+    <SUITE FILE_PATH="coverage/wp2_2024_mvc_syntaxterror$app.coverage" NAME="app Coverage Results" MODIFIED="1732394127855" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

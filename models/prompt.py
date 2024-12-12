@@ -28,28 +28,19 @@ class Prompt:
             print(f"An error has occurred: {e}")
             return False
 
+
+
     def is_admin(self, user_id):
         try:
-            role = self.cursor.execute('SELECT role FROM users WHERE user_id = ?', (user_id,)).fetchone()
-            if role is None or role[0] != 'admin':
-                return False
-            return True
-        except sqlite3.Error as e:
-            print(f"Error checking role: {e}")
-            return False
+            conn = sqlite3.connect('databases/database.db')
+            cursor = conn.cursor()
+            cursor.execute("SELECT is_admin FROM users WHERE user_id = ?", (user_id,))
+            result = cursor.fetchone()
+            conn.close()
 
-    def remove_prompt(self, id, user_id):
-        try:
-            if not self.is_admin(user_id):
-                print("Access denied: Only admins can delete prompts.")
-                return False
-
-            self.cursor.execute('DELETE FROM prompts WHERE prompts_id = ?', (id,))
-            self.con.commit()
-            print(f"Successfully deleted prompt with the ID of {id}")
-            return True
-        except sqlite3.Error as e:
-            print(f"Couldn't delete prompt. An error has occurred: {e}")
+            return result and result[0] == 1
+        except Exception as e:
+            print(f"Error checking admin status: {e}")
             return False
 
     def edit_prompt(self, id, new_prompt, user_id):
@@ -85,7 +76,18 @@ class Prompt:
             print(f"Couldn't get comments. An error has occurred: {e}")
             return None
 
-
+    def remove_prompt(self, prompt_id):
+        try:
+            conn = sqlite3.connect('databases/database.db')
+            cursor = conn.cursor()
+            cursor.execute("DELETE FROM prompts WHERE prompt_id = ?", (prompt_id,))
+            conn.commit()
+            rows_deleted = cursor.rowcount
+            conn.close()
+            return rows_deleted > 0
+        except Exception as e:
+            print(f"Error deleting prompt: {e}")
+            return False
 
 
 

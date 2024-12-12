@@ -65,7 +65,9 @@ def delete_prompt():
     promptModel = Prompt()
 
     try:
+        # Check if the user is an admin
         if promptModel.is_admin(user_id):
+            # Attempt to remove the prompt
             if promptModel.remove_prompt(prompt_id):
                 flash("Prompt deleted successfully.", "success")
             else:

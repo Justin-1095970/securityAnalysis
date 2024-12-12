@@ -79,3 +79,34 @@ def delete_prompt():
         flash("An unexpected error occurred while trying to delete the prompt.", "error")
 
     return redirect(url_for('prompt_screen.prompt_screen'))
+
+@prompt_screen_bp.route('/edit_prompt', methods=['POST'])
+def edit_prompt():
+    if 'user' not in session:
+        return redirect(url_for('login_screen.login_page'))
+
+    prompt_id = request.form.get('prompt_id')
+    new_prompt = request.form.get('prompt')
+
+    if not prompt_id or not new_prompt:
+        flash("No prompt ID or content provided.", "error")
+        return redirect(url_for('prompt_screen.prompt_screen'))
+
+    user_id = session['user']
+    promptModel = Prompt()
+
+    try:
+        if promptModel.is_admin(user_id):
+            if promptModel.edit_prompt(prompt_id, new_prompt, user_id):
+                flash("Prompt updated successfully.", "success")
+            else:
+                flash("Failed to update the prompt. Please try again.", "error")
+        else:
+            flash("Access denied: Only admins can edit prompts.", "error")
+    except Exception as e:
+        print(f"Error during prompt editing: {e}")
+        flash("An unexpected error occurred while trying to edit the prompt.", "error")
+
+    return redirect(url_for('prompt_screen.prompt_screen'))
+
+

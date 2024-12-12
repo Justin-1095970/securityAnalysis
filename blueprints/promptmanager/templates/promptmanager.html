@@ -26,7 +26,7 @@
                 {{ prompt['prompt'] }}</a></td>
             <td>{{ prompt['user_id']}}</td>
             <td>{{ prompt['questions_count'] }}</td>
-            <td>{{ prompt['questions_correct'] }}</td> <!--Change this to a percentage instead!-->
+            <td>{{ prompt['questions_correct'] }}</td>
             <td>{{ prompt['date_created'] }}</td>
             <td><button type="button" class="openDetailsModalButton"
                    data-prompt="{{ prompt['prompt'] }}"
@@ -35,7 +35,6 @@
                    data-questions-count="{{ prompt['questions_count'] }}"
                    data-questions-correct="{{ prompt['questions_correct'] }}"
                    data-date-created="{{ prompt['date_created'] }}">Details</button></td>
-
         </tr>
         {% endfor %}
     </tbody>

@@ -52,7 +52,7 @@ input[type="password"] {
 /* Knoppen */
 .main-button {
     background-color: #041F74; /* Donkerblauwe knop */
-    color: #FFFFFF; /* Witte tekst */
+    color: #ffffff; /* Witte tekst */
     border: none;
     padding: 10px 20px;
     border-radius: 5px;

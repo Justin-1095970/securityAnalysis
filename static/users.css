@@ -1,17 +1,84 @@
+/* Algemeen */
 body {
     font-family: 'Nunito', sans-serif; /* Standaardlettertype */
     background-color: #F2F6FF; /* Lichtblauwe achtergrond */
     display: flex;
-    justify-content: normal;
-    align-items: normal;
+    justify-content: center;
+    align-items: center;
     height: 100vh;
     margin: 0;
 }
-
-.container {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-    grid-gap: 15px 0;
-    height: 100vh;
+/* Container voor login-scherm */
+.login-container {
+    background-color: #FFFFFF; /* Witte achtergrond */
+    border: 2px solid #041F74; /* Donkerblauwe rand */
+    border-radius: 10px; /* Afronden hoeken */
+    padding: 20px;
+    width: 350px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /*  schaduw */
+    text-align: center;
+}
+/* Koptekst */
+h1 {
+    color: #041F74; /* Donkerblauw */
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+/* Labels - invoervelden */
+label {
+    display: block;
+    color: #041F74;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: left;
+}
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #041F74;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+/* Error-bericht */
+.error {
+    color: #FF7972; /* Rode kleur voor foutmeldingen */
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: left;
+}
+/* Knoppen */
+.main-button {
+    background-color: #041F74; /* Donkerblauwe knop */
+    color: #ffffff; /* Witte tekst */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}
+/* Hover voor de knop */
+.main-button:hover {
+    background-color: #004DF5; /* Lichter blauw bij hover */
+}
+.flash-messages {
+    margin: 10px 0;
+}
+.flash-message {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+.flash-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
 }

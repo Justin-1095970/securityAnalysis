@@ -1,26 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Edit user{% endblock %}
+{% block title %}Edit User{% endblock %}
 {% block content %}
 <h1>Edit User</h1>
-<form method="POST" style="display: flex; gap: 1rem; align-items: center">
+<form method="POST" style="display: flex; gap: 1rem; align-items: center; flex-direction: column;">
     <label for="display_name">Display Name</label>
-    <input type="text" name="display_name" id="display_name" value="{{ user[0] }} required">
+    <input type="text" name="display_name" id="display_name" value="{{ user[0] }}" required>
 
-    <label for="login">Display Name</label>
-    <input type="text" name="login" id="login" value="{{ user[1] }} required">
+    <label for="login">Login</label>
+    <input type="text" name="login" id="login" value="{{ user[1] }}" required>
 
-     <label for="password">New Password</label>
+    <label for="password">New Password</label>
     <input type="password" name="password" id="password">
 
-    <button type="submit">Save user</button>
-    <button type="submit" onclick="deleteForSure()">Remove user</button>
+    <label for="is_admin">Admin</label>
+    <input type="checkbox" name="is_admin" id="is_admin" {% if user[2] %}checked{% endif %}>
+
+    <button type="submit">Save User</button>
 </form>
-
-    <script>
-    function deleteForSure(){
-        if(confirm("Do you want to remove this user?")) {
-
-        }
-    }
-    </script>
 {% endblock %}

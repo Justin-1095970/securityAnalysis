@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="Updated readme,requirements and tag">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="c76c8483-ce5b-4f6b-826a-59dd2934d4d4" name="Changes" comment="Updated readme,requirements and tag" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -188,6 +186,7 @@
       <workItem from="1738517198508" duration="584000" />
       <workItem from="1738752394178" duration="245000" />
       <workItem from="1738755067903" duration="15000" />
+      <workItem from="1738755254627" duration="1516000" />
     </task>
     <task id="LOCAL-00001" summary="after literally making so many mistakes, i have reverted back the commits and just added a css so that it's scrollable -_-...&#10;+ tomorrow will add so that the detail button works.&#10;+ will need to add more stuff but we gon hard tomorrow.">
       <option name="closed" value="true" />

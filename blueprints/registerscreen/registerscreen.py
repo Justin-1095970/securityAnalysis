@@ -20,7 +20,7 @@ def register_page():
 
         conn = sqlite3.connect('databases/database.db')
         cursor = conn.cursor()
-        cursor.execute("SELECT * FROM users WHERE login = ?", (login,))
+        cursor.execute("SELECT * FROM userspage WHERE login = ?", (login,))
         user = cursor.fetchone()
 
         if user:
@@ -33,7 +33,7 @@ def register_page():
             flash('Password must be at least 7 characters', category='error')
         else:
             hashed_password = generate_password_hash(password, method='pbkdf2:sha256')
-            cursor.execute("INSERT INTO users (login, password, display_name, is_admin) VALUES (?, ?, ?, ?)",
+            cursor.execute("INSERT INTO userspage (login, password, display_name, is_admin) VALUES (?, ?, ?, ?)",
                               (login, hashed_password, display_name, is_admin))
             print(f"values: login={login}, password={hashed_password}, display_name={display_name}, is_admin={is_admin}")
             conn.commit()

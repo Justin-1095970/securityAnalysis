@@ -13,7 +13,7 @@ def login_page():
         # Connect to the database
         connection = sqlite3.connect('databases/database.db')
         cur = connection.cursor()
-        cur.execute("SELECT user_id, password, is_admin FROM users WHERE login = ?", (username,))
+        cur.execute("SELECT user_id, password, is_admin FROM userspage WHERE login = ?", (username,))
         result = cur.fetchone()
         connection.close()
 
